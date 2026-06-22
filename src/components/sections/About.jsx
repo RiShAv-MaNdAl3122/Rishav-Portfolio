@@ -27,7 +27,7 @@ export default function About() {
             <span className="text-[#2e66ff]">01.</span> About Me
           </h2>
           
-          <div className="space-y-4 text-[#c3c5d8] font-body-md text-sm sm:text-base leading-relaxed text-justify">
+          <div className="space-y-4 text-[#c3c5d8] font-body-md text-sm sm:text-base leading-relaxed text-left sm:text-justify">
             <p>
               I'm <span className="text-white font-semibold">Rishav Mandal</span>, an aspiring <span className="text-[#b6c4ff] font-semibold">AI & Machine Learning Engineer</span> from <span className="text-white font-medium">Kolkata, India</span>, pursuing a <span className="text-white font-medium">B.Tech in Computer Science & Engineering</span> at <span className="text-[#b6c4ff] font-medium">VIT Bhopal University</span> (2024–2028).
             </p>

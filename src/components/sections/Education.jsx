@@ -32,7 +32,7 @@ export default function Education() {
             Bhopal, India
           </p>
           
-          <div className="mt-4 p-5 glass-card rounded-lg border border-[#434655]/50 max-w-xl">
+          <div className="mt-4 p-4 sm:p-5 glass-card rounded-lg border border-[#434655]/50 max-w-xl">
             <ul className="space-y-2 text-xs sm:text-sm text-[#c3c5d8] list-disc list-outside pl-5 leading-relaxed">
               <li>Prepared and delivered technical presentations on advanced engineering topics.</li>
               <li>Collaborated on group software projects, contributing directly to codebase management.</li>
@@ -61,7 +61,7 @@ export default function Education() {
             Kolkata, India
           </p>
           
-          <div className="mt-4 p-5 glass-card rounded-lg border border-[#434655]/50 max-w-xl">
+          <div className="mt-4 p-4 sm:p-5 glass-card rounded-lg border border-[#434655]/50 max-w-xl">
             <ul className="space-y-2 text-xs sm:text-sm text-[#c3c5d8] list-disc list-outside pl-5 leading-relaxed">
               <li>Participated in school exhibitions, science events, and technical group projects.</li>
               <li>Created content for digital platforms while managing rigorous academic timelines.</li>

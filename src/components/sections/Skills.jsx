@@ -37,7 +37,7 @@ export default function Skills() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {skillCategories.map((category) => (
-            <div key={category.title} className="p-6 glass-card rounded-2xl space-y-6 shadow-xl flex flex-col justify-start">
+            <div key={category.title} className="p-5 sm:p-6 glass-card rounded-2xl space-y-6 shadow-xl flex flex-col justify-start">
               <div className="flex items-center gap-3">
                 <span className={`material-symbols-outlined ${category.iconColor} text-2xl`}>
                   {category.icon}
@@ -45,11 +45,11 @@ export default function Skills() {
                 <h3 className="font-headline-sm text-lg sm:text-xl font-bold text-white">{category.title}</h3>
               </div>
               
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill) => (
                   <span 
                     key={skill} 
-                    className={`px-4 py-2 border rounded-full font-label-md text-xs sm:text-sm font-medium transition-all duration-300 select-none cursor-default ${category.badgeStyle}`}
+                    className={`px-3 py-1.5 sm:px-4 sm:py-2 border rounded-full font-label-md text-xs sm:text-sm font-medium transition-all duration-300 select-none cursor-default ${category.badgeStyle}`}
                   >
                     {skill}
                   </span>

@@ -59,7 +59,7 @@ export default function Projects() {
                     }}
                   />
                 </div>
-                <div className="p-6 space-y-3">
+                <div className="p-5 sm:p-6 space-y-3">
                   <div className="font-label-md text-[11px] text-[#2e66ff] uppercase tracking-wider font-bold">{project.category}</div>
                   <h3 className="font-headline-sm text-xl font-bold text-white group-hover:text-[#2e66ff] transition-colors">{project.title}</h3>
                   <p className="text-[#c3c5d8] text-sm leading-relaxed">{project.description}</p>
@@ -73,7 +73,7 @@ export default function Projects() {
                 </div>
               </div>
               
-              <div className="px-6 pb-6 pt-2 flex flex-col gap-4">
+              <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-2 flex flex-col gap-4">
                 <div className="flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
                     <span key={tag} className="px-2 py-0.5 bg-[#171f33] text-[#b6c4ff] rounded font-label-md text-[11px] border border-[#434655]/30">

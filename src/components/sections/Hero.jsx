@@ -115,7 +115,7 @@ export default function Hero() {
               Developing scalable AI solutions using NLP, Machine Learning, and Computer Vision. Bridging the gap between complex algorithms and real-world efficiency.
             </p>
             
-            <div className="flex flex-wrap gap-4 pt-4 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto">
               <a 
                 href="#education" 
                 className="flex-1 sm:flex-initial text-center bg-[#2e66ff] text-white hover:bg-[#2e66ff]/90 px-8 py-3.5 rounded font-label-md text-sm scale-95 active:scale-90 transition-all font-semibold shadow-lg shadow-[#2e66ff]/20"
