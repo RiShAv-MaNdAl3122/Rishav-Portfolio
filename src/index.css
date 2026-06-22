@@ -1,0 +1,333 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Theme Colors (Default) */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-tertiary: #e2e8f0;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: rgba(255, 255, 255, 0.98);
+  
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-accent: #2e66ff;
+  
+  --border-primary: rgba(203, 213, 225, 0.6);
+  --border-secondary: rgba(226, 232, 240, 0.8);
+  --border-accent: rgba(37, 99, 235, 0.2);
+  
+  --glow-opacity: 0.04;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --card-hover-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.08), 0 4px 6px -2px rgba(37, 99, 235, 0.03);
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+  /* Lightbox overlay — opaque enough to dim the blurred page (no brightness filter used) */
+  --lightbox-overlay: rgba(15, 23, 42, 0.78);
+}
+
+html.dark {
+  /* Dark Theme Colors */
+  --bg-primary: #0b1326;
+  --bg-secondary: #131b2e;
+  --bg-tertiary: #171f33;
+  --bg-card: rgba(23, 31, 51, 0.4);
+  --bg-card-hover: rgba(23, 31, 51, 0.6);
+  
+  --text-primary: #dae2fd;
+  --text-secondary: #c3c5d8;
+  --text-muted: #8d90a1;
+  --text-accent: #b6c4ff;
+  
+  --border-primary: rgba(67, 70, 85, 0.5);
+  --border-secondary: rgba(67, 70, 85, 0.3);
+  --border-accent: rgba(46, 102, 255, 0.3);
+  
+  --glow-opacity: 0.1;
+  --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  --card-hover-shadow: 0 0 20px rgba(46, 102, 255, 0.15);
+  --scrollbar-thumb: #2d3449;
+  --scrollbar-thumb-hover: #434655;
+  --lightbox-overlay: rgba(4, 8, 20, 0.82);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: var(--bg-card-hover);
+  border-color: #2e66ff;
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-2px);
+}
+
+.glow-soft {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(46, 102, 255, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1326;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d3449;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #434655;
+}
+
+/* Animations for timeline & entry */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+}
+
+@keyframes revealFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal-down {
+  animation: revealFromBottom 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-reveal-up {
+  animation: revealFromTop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.typing-cursor {
+  border-right: 3px solid #2e66ff;
+  animation: blink 0.75s step-end infinite;
+}
+
+
+
+/* Scrollbar Theme Variables Mapping */
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Glow Soft Theme Mapping */
+.glow-soft {
+  background: radial-gradient(circle, rgba(46, 102, 255, var(--glow-opacity)) 0%, transparent 70%);
+}
+
+/* Global Dark-themed classes mappings to Theme CSS Variables */
+.bg-\[\#0b1326\] { background-color: var(--bg-primary) !important; }
+.bg-\[\#131b2e\] { background-color: var(--bg-secondary) !important; }
+.bg-\[\#171f33\] { background-color: var(--bg-tertiary) !important; }
+.bg-\[\#060e20\] { background-color: var(--bg-secondary) !important; }
+.bg-\[\#060e20\]\/80 { background-color: rgba(6, 14, 32, 0.8) !important; }
+.bg-\[\#060e20\]\/90 { background-color: rgba(6, 14, 32, 0.9) !important; }
+.bg-\[\#171f33\]\/30 { background-color: rgba(23, 31, 51, 0.3) !important; }
+
+html:not(.dark) .bg-\[\#060e20\]\/80 { background-color: rgba(241, 245, 249, 0.8) !important; }
+html:not(.dark) .bg-\[\#060e20\]\/90 { background-color: rgba(15, 23, 42, 0.4) !important; }
+html:not(.dark) .bg-\[\#171f33\]\/30 { background-color: rgba(241, 245, 249, 0.65) !important; }
+html:not(.dark) .from-\[\#0b1326\]\/80 {
+  --tw-gradient-from: rgba(241, 245, 249, 0.8) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+nav {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-primary) !important;
+}
+
+/* Text Colors mapping */
+.text-\[\#dae2fd\] { color: var(--text-primary) !important; }
+.text-\[\#c3c5d8\] { color: var(--text-secondary) !important; }
+.text-\[\#b6c4ff\] { color: var(--text-accent) !important; }
+.text-\[\#8d90a1\] { color: var(--text-muted) !important; }
+.text-\[\#a5a8be\] { color: var(--text-secondary) !important; }
+.text-\[\#c3c5d8\]\/80 { color: var(--text-secondary) !important; opacity: 0.8; }
+
+/* Heading elements override (should be dark in light mode, light in dark mode) */
+h1:not(.text-transparent), 
+h2:not(.text-transparent), 
+h3:not(.text-transparent), 
+h4:not(.text-transparent), 
+h5:not(.text-transparent), 
+h6:not(.text-transparent) {
+  color: var(--text-primary) !important;
+}
+
+/* Also target inner spans that do not have text-transparent */
+h1 span:not(.text-transparent):not(.text-\[\#2e66ff\]),
+h2 span:not(.text-transparent):not(.text-\[\#2e66ff\]),
+h3 span:not(.text-transparent):not(.text-\[\#2e66ff\]) {
+  color: var(--text-primary) !important;
+}
+
+/* Global text-white overrides in Light Mode */
+html:not(.dark) .text-white {
+  color: var(--text-primary) !important;
+}
+
+/* Light mode gradient adjustments for better readability */
+html:not(.dark) .bg-gradient-to-r {
+  --tw-gradient-from: #2e66ff !important;
+  --tw-gradient-to: #0284c7 !important; /* sky-600 for better contrast on white background */
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+/* Active header hover text in light mode */
+html:not(.dark) .hover\:text-white:hover {
+  color: #2e66ff !important;
+}
+
+/* Borders mapping */
+.border-\[\#434655\]\/50 { border-color: var(--border-primary) !important; }
+.border-\[\#434655\]\/30 { border-color: var(--border-secondary) !important; }
+.border-\[\#2e66ff\]\/30 { border-color: var(--border-accent) !important; }
+.border-\[\#b6c4ff\]\/50 { border-color: var(--border-primary) !important; }
+
+/* Node ring alignment */
+.ring-\[\#0b1326\] {
+  --tw-ring-color: var(--bg-primary) !important;
+}
+
+/* Interactive state mapping */
+.hover\:text-\[\#b6c4ff\]:hover { color: var(--text-accent) !important; }
+.hover\:bg-\[\#b6c4ff\]\/10:hover { background-color: var(--border-accent) !important; }
+.hover\:bg-\[\#171f33\]:hover { background-color: var(--bg-tertiary) !important; }
+
+/* Skills badges theme-sensitive adjustments */
+html:not(.dark) .border-\[\#00eefc\]\/30 {
+  border-color: rgba(8, 145, 178, 0.4) !important;
+  color: #0891b2 !important;
+}
+html:not(.dark) .border-\[\#00eefc\]\/30:hover {
+  background-color: rgba(8, 145, 178, 0.08) !important;
+}
+
+html:not(.dark) .border-\[\#2e66ff\]\/30 {
+  border-color: rgba(37, 99, 235, 0.3) !important;
+  color: #1d4ed8 !important;
+}
+html:not(.dark) .border-\[\#2e66ff\]\/30:hover {
+  background-color: rgba(37, 99, 235, 0.08) !important;
+}
+
+html:not(.dark) .border-\[\#8d90a1\]\/30 {
+  border-color: rgba(148, 163, 184, 0.4) !important;
+  color: #475569 !important;
+}
+html:not(.dark) .border-\[\#8d90a1\]\/30:hover {
+  background-color: rgba(148, 163, 184, 0.08) !important;
+}
+
+/* Buttons override */
+.bg-\[\#2e66ff\] {
+  background-color: #2e66ff !important;
+  color: #ffffff !important;
+}
+.bg-\[\#2e66ff\]:hover {
+  background-color: #1d4ed8 !important;
+}
+
+/* Light Theme Card Shadow Override */
+html:not(.dark) .hover\:shadow-\[\#2e66ff\]\/5:hover {
+  box-shadow: 0 20px 25px -5px rgba(46, 102, 255, 0.12), 0 8px 10px -6px rgba(46, 102, 255, 0.06) !important;
+}
+
+/* ── Certificate Lightbox Close Button — theme-aware ────────────────────────
+   Light mode: white glassmorphism pill with dark text
+   Dark mode:  dark navy pill with white text
+────────────────────────────────────────────────────────────────────────────── */
+html:not(.dark) .cert-close-btn {
+  background: rgba(255, 255, 255, 0.90);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+html:not(.dark) .cert-close-btn:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+html.dark .cert-close-btn {
+  background: rgba(10, 14, 28, 0.82);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+html.dark .cert-close-btn:hover {
+  background: rgba(10, 14, 28, 0.95);
+}
